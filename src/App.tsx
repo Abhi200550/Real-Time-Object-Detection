@@ -1,13 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Webcam from 'react-webcam';
-import * as tf from '@tensorflow/tfjs';
-import * as cocossd from '@tensorflow-models/coco-ssd';
+import { loadDetector, type Detector } from './services/detection';
 import { Camera, CameraOff, Volume2, VolumeX } from 'lucide-react';
 
 function App() {
   const webcamRef = useRef<Webcam>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [model, setModel] = useState<cocossd.ObjectDetection | null>(null);
+  const [model, setModel] = useState<Detector | null>(null);
   const [isWebcamEnabled, setIsWebcamEnabled] = useState(true);
   const [isSpeechEnabled, setIsSpeechEnabled] = useState(true);
   const [detections, setDetections] = useState<Array<{class: string, score: number}>>([]);
@@ -16,8 +15,7 @@ function App() {
   useEffect(() => {
     const loadModel = async () => {
       try {
-        await tf.ready();
-        const loadedModel = await cocossd.load();
+        const loadedModel = await loadDetector();
         setModel(loadedModel);
         console.log('Model loaded successfully');
       } catch (error) {
