@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Webcam from 'react-webcam';
 import { loadDetector, type Detector } from './services/detection';
 import { Camera, CameraOff, Volume2, VolumeX } from 'lucide-react';
