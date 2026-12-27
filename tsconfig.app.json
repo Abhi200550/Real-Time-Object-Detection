@@ -20,5 +20,6 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  // Check the detector and its imports. The unrelated timetable sources are not part of this app.
+  "include": ["src/main.tsx", "src/**/*.d.ts"]
 }
